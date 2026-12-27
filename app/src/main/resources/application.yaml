@@ -9,6 +9,10 @@ spring:
     password: ${DB_PASSWORD:local-dev-only}
     hikari:
       connection-timeout: 3000 # ms; report a stopped database quickly
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # Flyway owns the schema; Hibernate only checks it
 
 management:
   endpoint:
