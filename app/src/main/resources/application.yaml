@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: app
+  datasource:
+    # Environment variable first, local default after the colon.
+    # The defaults match infra/.env.example and are for local development only.
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/paywallet}
+    username: ${DB_USERNAME:ezypay}
+    password: ${DB_PASSWORD:local-dev-only}
+    hikari:
+      connection-timeout: 3000 # ms; report a stopped database quickly
+
+management:
+  endpoint:
+    health:
+      show-components: always # shows the db status, without connection details
